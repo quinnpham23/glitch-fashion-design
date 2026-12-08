@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="GLITCH Magazine — Order for Print. Make an artwork your own, then save it to print, keep the original or skip it." />
+    <title>Order for Print — GLITCH Magazine</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/styles.css?v=3" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <a class="logo" href="/fashion" data-route aria-label="GLITCH Magazine">
+        <span class="logo-word" data-text="GLITCH">GLITCH</span>
+      </a>
+      <nav class="mainnav" aria-label="Magazine">
+        <a href="#" aria-disabled="true">Home<span class="num" aria-hidden="true">01</span></a>
+        <a href="#" aria-disabled="true">Explore<span class="num" aria-hidden="true">02</span></a>
+        <a href="#" aria-disabled="true">Perception Paradox<span class="num" aria-hidden="true">03</span></a>
+        <a href="#" aria-disabled="true">Archive<span class="num" aria-hidden="true">04</span></a>
+        <a href="/fashion" aria-current="page" data-route>Customise for Print<span class="num" aria-hidden="true">05</span></a>
+      </nav>
+      <p class="issue"><span class="dot" aria-hidden="true"></span><span id="issue">ISSUE 003 / ONLINE</span></p>
+    </header>
+
+    <main id="main">
+      <!-- Gallery (/fashion, /photography) -->
+      <div id="view-gallery">
+        <section class="intro">
+          <h1>Order for Print</h1>
+          <p>Choose an artwork and make it your own. Then save your look to print,<br class="wide" />
+            keep the original, or skip it.</p>
+        </section>
+
+        <div class="tabs" role="tablist" aria-label="Section">
+          <button type="button" role="tab" id="tab-fashion" aria-controls="panel-fashion" aria-selected="true">Fashion Design</button>
+          <button type="button" role="tab" id="tab-photography" aria-controls="panel-photography" aria-selected="false" tabindex="-1">Photography</button>
+        </div>
+
+        <section class="tabpanel" id="panel-fashion" role="tabpanel" aria-labelledby="tab-fashion">
+          <ul class="gallery" id="gallery-fashion"></ul>
+          <div class="gallery-actions">
+            <a class="btn selections-btn" href="/fashion/selections" data-route>View my selections <span class="count sel-total">0 / 3</span></a>
+          </div>
+        </section>
+
+        <section class="tabpanel" id="panel-photography" role="tabpanel" aria-labelledby="tab-photography" hidden>
+          <ul class="gallery" id="gallery-photography"></ul>
+          <div class="reserved" id="reserved-photography">
+            <p class="label">Photography</p>
+            <p class="reserved-title">Coming soon</p>
+            <p class="reserved-text">This section is reserved for Ney’s artwork slider.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- One artwork (/fashion/artwork-1 … /fashion/artwork-3) -->
+      <section id="view-artwork" class="page" aria-labelledby="page-title" hidden>
+        <div class="page-bar">
+          <a class="btn back" href="/fashion" data-back><span aria-hidden="true">←</span> Back to gallery</a>
+          <div class="page-heading">
+            <h1 id="page-title" class="page-title" tabindex="-1"><span class="num"></span><span class="name"></span></h1>
+            <p class="page-meta"></p>
+          </div>
+          <div class="page-tools">
+            <nav class="page-switch" aria-label="Other artworks"></nav>
+            <a class="btn quiet page-sel" href="/fashion/selections" data-route>My selections <span class="count sel-total">0 / 3</span></a>
+          </div>
+        </div>
+        <div class="page-body"></div>
+      </section>
+
+      <!-- My selections (/fashion/selections) -->
+      <section id="view-selections" class="page" aria-labelledby="sel-title" hidden>
+        <div class="page-bar">
+          <a class="btn back" href="/fashion" data-back><span aria-hidden="true">←</span> Back to gallery</a>
+          <div class="page-heading">
+            <h1 id="sel-title" class="page-title" tabindex="-1"><span class="num">✓</span><span class="name">My selections</span></h1>
+            <p class="page-meta sel-count"></p>
+          </div>
+          <div class="page-tools"></div>
+        </div>
+        <ol class="sel-list"></ol>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>GLITCH Magazine · The Perception Paradox</p>
+    </footer>
+
+    <noscript><p class="noscript">This page needs JavaScript to show the artworks.</p></noscript>
+    <script src="/config.js?v=3"></script>
+    <script src="/fashion-data.js?v=3"></script>
+    <script src="/app.js?v=3"></script>
+  </body>
+</html>

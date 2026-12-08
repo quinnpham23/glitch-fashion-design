@@ -1,0 +1,7 @@
+node_modules
+.DS_Store
+.env*
+scripts
+README.md
+data
+PROPOSAL-print-selection.md

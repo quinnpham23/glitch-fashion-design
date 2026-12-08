@@ -1,0 +1,11 @@
+{
+  "name": "glitch-order-for-print",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "GLITCH Magazine — Order for Print: one page that brings the existing artwork sliders together.",
+  "scripts": {
+    "dev": "node scripts/serve.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
