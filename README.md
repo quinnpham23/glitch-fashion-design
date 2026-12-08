@@ -49,9 +49,14 @@ Two new tables, created by `data/print-selection-schema.sql` (additive only):
 
 The page uses the public (publishable) key: visitors can only add rows, never read, change or delete them.
 The database checks every value and stores each decision / rating only once (retries are recognised).
+- `print_reflections`: one row per visitor who presses **FINISH EXPERIENCE** on My selections:
+  `participant_id` (same as their decisions/ratings), `influence_text`, `ai_assistance_text` (both optional),
+  `selections` (each artwork's decision + revision when finishing). Created by `data/print-reflections-schema.sql`.
+
 Download the data in Supabase → Table Editor → (table) → Export → CSV.
 
-`study_version`: `glitch-print-v1` on the published address only; `glitch-print-test` on this computer and
+`study_version`: `glitch-print-v2` on the published address (with the Fashion Design introduction and final
+reflection; `glitch-print-v1` = rows collected before that); `glitch-print-test` on this computer and
 Vercel preview links, so test rows are easy to exclude.
 
 ## Changing things

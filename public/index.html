@@ -8,7 +8,7 @@
     <title>Order for Print — GLITCH Magazine</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" href="/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/styles.css?v=3" />
+    <link rel="stylesheet" href="/styles.css?v=5" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -42,6 +42,13 @@
         </div>
 
         <section class="tabpanel" id="panel-fashion" role="tabpanel" aria-labelledby="tab-fashion">
+          <section class="fd-intro" aria-labelledby="fd-intro-title">
+            <h2 id="fd-intro-title">Fashion Design <span class="dash" aria-hidden="true">—</span> <span class="sub">Your Creative Direction</span></h2>
+            <p class="fd-lead">What happens when AI becomes part of the fashion design process?</p>
+            <p>Explore different fashion artworks, experiment with AI-assisted variations, and decide which designs you would choose for publication in GLITCH Magazine.</p>
+            <p>As you customize each artwork, consider what makes a design creative, authentic, and worth selecting.</p>
+            <p class="fd-motto"><span>Explore.</span> <span>Customize.</span> <span>Decide.</span></p>
+          </section>
           <ul class="gallery" id="gallery-fashion"></ul>
           <div class="gallery-actions">
             <a class="btn selections-btn" href="/fashion/selections" data-route>View my selections <span class="count sel-total">0 / 3</span></a>
@@ -85,6 +92,35 @@
           <div class="page-tools"></div>
         </div>
         <ol class="sel-list"></ol>
+
+        <!-- Final reflection (optional) + Finish experience -->
+        <section class="reflect" aria-labelledby="reflect-title">
+          <h2 id="reflect-title" class="reflect-title" tabindex="-1">Before you go <span class="dash" aria-hidden="true">—</span> reflect on your choices</h2>
+          <p class="reflect-intro">You’ve explored different design possibilities and made your own selections for GLITCH Magazine.</p>
+          <form class="reflect-form" novalidate>
+            <label class="reflect-q">
+              <span class="q-head"><span class="num">01</span><span class="q-text">What influenced the designs you chose for print?</span><span class="opt">Optional</span></span>
+              <textarea name="influence" rows="4" maxlength="2000"></textarea>
+            </label>
+            <label class="reflect-q">
+              <span class="q-head"><span class="num">02</span><span class="q-text">Where would you welcome AI assistance in fashion design, and which decisions would you prefer to make yourself?</span><span class="opt">Optional</span></span>
+              <textarea name="ai_assistance" rows="4" maxlength="2000"></textarea>
+            </label>
+            <div class="decide-btns">
+              <button type="submit" class="btn solid finish">Finish experience</button>
+            </div>
+            <p class="hint reflect-note"></p>
+            <p class="save-status" role="status" aria-live="polite"></p>
+          </form>
+          <div class="finished" hidden>
+            <p class="step-label"><span class="num">✓</span>Thank you for taking part</p>
+            <p class="finished-text">Your selections and reflections have been saved for GLITCH Magazine.</p>
+            <div class="decide-btns">
+              <a class="btn" href="/fashion" data-route>Back to gallery</a>
+              <button type="button" class="btn quiet new-visit">Start a new visit</button>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
 
@@ -93,8 +129,8 @@
     </footer>
 
     <noscript><p class="noscript">This page needs JavaScript to show the artworks.</p></noscript>
-    <script src="/config.js?v=3"></script>
-    <script src="/fashion-data.js?v=3"></script>
-    <script src="/app.js?v=3"></script>
+    <script src="/config.js?v=5"></script>
+    <script src="/fashion-data.js?v=5"></script>
+    <script src="/app.js?v=5"></script>
   </body>
 </html>

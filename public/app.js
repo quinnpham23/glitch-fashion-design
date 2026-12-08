@@ -641,6 +641,7 @@
     const n = fashion.filter((a) => visit.decisions[a.id]).length;
     document.querySelectorAll('.sel-total').forEach((x) => { x.textContent = `${n} / ${fashion.length}`; });
     $(selView, '.sel-count').textContent = `${n} of ${fashion.length} artworks decided`;
+    renderReflection();
     selList.replaceChildren(...fashion.map((a) => {
       const d = visit.decisions[a.id];
       const li = el('li', 'sel-row');
@@ -680,6 +681,79 @@
       return li;
     }));
   }
+
+  // ── Final reflection (optional) + FINISH EXPERIENCE ────────────────────────────────────────────
+  // Saved once per visit to print_reflections, with the same anonymous participant ID as the decisions.
+  const reflectForm = $(selView, '.reflect-form');
+  const finishedEl = $(selView, '.finished');
+  const finishBtn = $(reflectForm, '.finish');
+  const REFLECT_FIELDS = ['influence', 'ai_assistance'];
+  let finishing = false;
+  if (!visit.reflection) visit.reflection = { influence: '', ai_assistance: '' };
+  REFLECT_FIELDS.forEach((name) => {
+    const ta = reflectForm.elements[name];
+    ta.value = visit.reflection[name] || '';
+    // drafts survive moving between pages (and a refresh in the same tab)
+    ta.addEventListener('input', () => { visit.reflection[name] = ta.value; persist(); });
+  });
+
+  function renderReflection() {
+    const done = !!visit.finished;
+    reflectForm.hidden = done;
+    finishedEl.hidden = !done;
+    const n = fashion.filter((a) => visit.decisions[a.id]).length;
+    $(reflectForm, '.reflect-note').textContent = n < fashion.length
+      ? `You have decided ${n} of ${fashion.length} artworks. You can finish now, or go back to the gallery to explore the rest first.`
+      : '';
+  }
+
+  reflectForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (finishing || visit.finished) return; // repeated clicks never save twice
+    const status = $(reflectForm, '.save-status');
+    const clean = (v) => { const t = (v || '').trim(); return t ? t.slice(0, 2000) : null; };
+    const row = {
+      participant_id: visit.participantId,
+      influence_text: clean(reflectForm.elements.influence.value),
+      ai_assistance_text: clean(reflectForm.elements.ai_assistance.value),
+      // which decision (and revision) of each artwork this visitor had when finishing
+      selections: Object.fromEntries(fashion.map((a) => {
+        const d = visit.decisions[a.id];
+        return [a.dbId, d ? { decision: d.decision, revision: d.revision } : { decision: 'not_decided' }];
+      })),
+      study_version: STUDY,
+      client_time: new Date().toISOString(),
+    };
+    finishing = true;
+    finishBtn.disabled = true;
+    status.className = 'save-status';
+    status.textContent = 'Saving…';
+    try {
+      await insert(CFG.supabase.reflectionsTable, row); // an already-saved finish counts as saved
+    } catch (err) {
+      console.warn(err);
+      status.className = 'save-status error';
+      status.textContent = 'Could not save — please check your connection and try again. Your answers are kept.';
+      finishing = false;
+      finishBtn.disabled = false;
+      return;
+    }
+    finishing = false;
+    finishBtn.disabled = false;
+    status.textContent = '';
+    visit.finished = new Date().toISOString();
+    persist();
+    renderReflection();
+    $(finishedEl, '.step-label').setAttribute('tabindex', '-1');
+    $(finishedEl, '.step-label').focus({ preventScroll: true });
+    finishedEl.scrollIntoView({ behavior: smooth(), block: 'center' });
+  });
+
+  // The next person at the same screen starts with a clean, new anonymous visit.
+  $(finishedEl, '.new-visit').addEventListener('click', () => {
+    try { sessionStorage.removeItem(STORE_KEY); } catch { /* ignore */ }
+    location.assign('/fashion');
+  });
 
   // ── Artwork page ───────────────────────────────────────────────────────────────────────────────
   const iframes = {}; // photography (Ney's site, shown unchanged)

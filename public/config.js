@@ -5,8 +5,8 @@
  * unchanged from the existing slider websites (nothing is copied, cropped or re-encoded). The three
  * standalone slider websites stay online as they were, saving to their own tables.
  *
- * Print decisions are saved to two NEW Supabase tables (print_selections, print_selection_ratings).
- * The publishable key below is PUBLIC by design: the database only lets visitors ADD rows to those two
+ * Print decisions are saved to Supabase tables print_selections and print_selection_ratings, and final reflections to print_reflections.
+ * The publishable key below is PUBLIC by design: the database only lets visitors ADD rows to those
  * tables. They cannot read, change or delete anything. Never put a "secret" key in this file.
  */
 window.GLITCH_CONFIG = {
@@ -17,15 +17,17 @@ window.GLITCH_CONFIG = {
     publishableKey: 'sb_publishable_DC_pqbSYy_aOFfYGvi4Xlw_ypt0mAXf',
     selectionsTable: 'print_selections',
     ratingsTable: 'print_selection_ratings',
+    reflectionsTable: 'print_reflections',
   },
 
   /*
-   * Saved with every row. Only the published address saves as the real study ("glitch-print-v1");
+   * Saved with every row. Only the published address saves as the real study (studyVersion below);
    * this computer (localhost) and Vercel preview links save as "glitch-print-test", so test rows are
    * easy to tell apart (and to remove).
    */
   liveHostnames: ['glitch-order-for-print.vercel.app'],
-  studyVersion: 'glitch-print-v1',
+  // v1 = 8–9 Dec 2026 (print selection only). v2 = with the Fashion Design introduction and final reflection.
+  studyVersion: 'glitch-print-v2',
   testStudyVersion: 'glitch-print-test',
 
   /* The same three optional questions for every fashion artwork (1 = very low, 5 = very high). */
